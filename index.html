@@ -326,7 +326,7 @@
     </div>
     <div class="field">
       <label data-k="discLabel"></label>
-      <div class="toggle disc-toggle" id="discToggle"><button data-d="18">18%</button><button data-d="20">20%</button><button data-d="25" class="on">25%</button></div>
+      <div class="toggle disc-toggle" id="discToggle"><button data-d="10">10%</button><button data-d="15">15%</button><button data-d="20">20%</button><button data-d="25" class="on">25%</button><button data-d="30">30%</button></div>
     </div>
     <div class="field" id="mofField">
       <label data-k="mofLabel"></label>
@@ -517,7 +517,7 @@ const fmt = n => Math.round(n).toLocaleString("en-US");
 function money(rm){ const c=CURR[cur]; return c.sym+" "+fmt(rm*c.rate); }
 function getPrice(){ return Number(document.getElementById("price").value.replace(/[^0-9.]/g,""))||0; }
 function getSignYear(){ const v=document.getElementById("signDate").value; return v?parseInt(v.slice(0,4)):new Date().getFullYear(); }
-function rebatesCash(d){ const r=new Array(STAGES.length).fill(0); r[1]=10; r[2]=5; r[3]=d-15; return r; }
+function rebatesCash(d){ const r=new Array(STAGES.length).fill(0); let rem=Math.max(0,d); for(let i=1;i<STAGES.length&&rem>0;i++){ const x=Math.min(STAGES[i][6],rem); r[i]=x; rem-=x; } return r; }
 function rebatesLoan(d){ const r=new Array(STAGES.length).fill(0); let rem=d; for(let i=0;i<STAGES.length&&rem>0;i++){ const t=Math.min(STAGES[i][6],rem); r[i]=t; rem-=t; } return r; }
 function rebateTag(reb){ return lang==="zh"?`已抵扣 ${reb}%`:`${reb}% rebate`; }
 function stageYear(i){ if(i===0) return getSignYear(); return SDATE[i]?SDATE[i].y:VP_YEAR; }
